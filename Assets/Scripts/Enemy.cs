@@ -4,8 +4,11 @@ public class Enemy : MonoBehaviour
 {
     [Header("Configurações de Status")]
     public float health = 10f;
-    public float moveSpeed = 6f;
+    public float moveSpeed = 15f;
     public float damageOnContact = 5f;
+
+    [Header("XP Drop")]
+    public GameObject xpPrefab;
 
     private Transform playerTransform;
     private Rigidbody2D rb;
@@ -24,18 +27,18 @@ public class Enemy : MonoBehaviour
     {
         if (playerTransform != null)
         {
-            FollowPlayer();
-            ControlFlip();
+            SeguirJogador();
+            ControlarFlip();
         }
     }
 
-    void FollowPlayer()
+    void SeguirJogador()
     {
         Vector2 direcao = (playerTransform.position - transform.position).normalized;
         rb.MovePosition(rb.position + direcao * moveSpeed * Time.deltaTime);
     }
 
-    void ControlFlip()
+    void ControlarFlip()
     {
         spriteRenderer.flipX = playerTransform.position.x > transform.position.x;
     }
@@ -51,11 +54,16 @@ public class Enemy : MonoBehaviour
     public void TakeDamage(float damage)
     {
         health -= damage;
-        if (health <= 0) Die();
+        if (health <= 0) Morrer();
     }
 
-    void Die()
+    void Morrer()
     {
+        if (xpPrefab != null)
+        {
+            Instantiate(xpPrefab, transform.position, Quaternion.identity);
+        }
+
         Destroy(gameObject);
     }
 }

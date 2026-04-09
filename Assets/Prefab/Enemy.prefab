@@ -15,7 +15,7 @@ GameObject:
   - component: {fileID: 4597798417766362}
   m_Layer: 0
   m_Name: Enemy
-  m_TagString: Untagged
+  m_TagString: Enemy
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -129,6 +129,7 @@ MonoBehaviour:
   health: 10
   moveSpeed: 6
   damageOnContact: 5
+  xpPrefab: {fileID: 3580033658094359361, guid: e26664a972eb5b847b84ea9d46f78c7b, type: 3}
 --- !u!61 &4597798417766362
 BoxCollider2D:
   m_ObjectHideFlags: 0
